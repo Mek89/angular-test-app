@@ -1,0 +1,14 @@
+<app-product-cards [isPending]="(isProductsPending$ | async) ?? true">
+
+  @for (product of products$ | async; track product.id) {
+    <app-product-card (amountAdded)="addToCart($event)" [id]="product.id"
+      [name]="product.name"
+      [imageUrl]="product.img"
+      [availableAmount]="product.availableAmount"
+      [minOrderAmount]="product.minOrderAmount"
+      [price]="product.price"
+      [amount]="(cart$ | async)?.[product.id]?.amount ?? 0"
+    />
+  }
+
+</app-product-cards>

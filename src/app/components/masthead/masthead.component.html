@@ -1,0 +1,20 @@
+<nav class="bg-gray-800">
+  <div class="flex h-16 items-center space-x-4">
+    <a routerLink="/products" 
+      #productLink="routerLinkActive" 
+      routerLinkActive
+      [ngClass]="!productLink.isActive ? ['text-gray-300', 'hover:bg-white/5', 'hover:text-white'] : ['bg-gray-900', 'text-white']"
+      class="rounded-md px-3 py-2 text-sm font-medium">
+      Products
+    </a>
+
+    <a routerLink="/cart" 
+      #cartLink="routerLinkActive" 
+      routerLinkActive
+      [ngClass]="!cartLink.isActive ? ['text-gray-300', 'hover:bg-white/5', 'hover:text-white'] : ['bg-gray-900', 'text-white']"
+      class="rounded-md px-3 py-2 text-sm font-medium">
+      Cart
+    </a>
+  </div>
+</nav>
+

@@ -1,0 +1,24 @@
+@let cartItems = (cartItems$ | async) ?? [];
+
+@if(cartItems.length) {
+<app-cart-list [totalAmount]="(cartTotalAmount$ | async) ?? 0"
+  [totalPrice]="(cartTotalPrice$ | async) ?? 0">
+
+    @for (cartItem of cartItems; track cartItem.id) {
+      <app-cart-list-item [id]="cartItem.id"
+        [name]="cartItem.name"
+        [amount]="cartItem.amount"
+        [price]="cartItem.price"
+      />
+    }
+
+</app-cart-list>
+
+<button routerLink="/payment"
+  class="mt-8 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+  Checkout
+</button>
+
+} @else {
+    <p>No items in the cart.</p>
+}

@@ -1,0 +1,52 @@
+<div>
+    <!-- need to check broken image-->
+    <div class="h-[300px] flex">
+      @if (imageWidth() > 0 && imageHeight() > 0) {
+        <img class="object-cover"
+          [ngSrc]="imageUrl()"
+          [alt]="name()"
+          [width]="imageWidth()"
+          [height]="imageHeight()"
+          [priority]="isPriority()"/>
+      } @else {
+        <div class="h-[300px] w-[300px] bg-gray-400"></div>
+      }
+    </div>
+    <h3 class="mt-4 text-lg text-gray-900">{{name()}}</h3>
+    <p class="mt-1 text-sm font-medium text-gray-700">
+      <span class="pr-1">Price:</span>
+      <span>{{price()}}</span>
+    </p>
+    <p class="mt-1 text-sm font-medium text-gray-700">
+      <span class="pr-1">Available amount:</span>
+      <span>{{remainingAmount()}}</span>
+    </p>
+    <p class="mt-1 text-sm font-medium text-gray-700">
+      <span class="pr-1">Minimum order:</span>
+      <span>{{minOrderAmount()}}</span>
+    </p>
+    <p class="mt-1 text-sm font-medium text-gray-700">
+      <span class="pr-1">In your cart: </span>
+      <input type="number"
+        [formControl]="amountFormControl"
+        [min]="minOrderAmount()"
+        [max]="availableAmount()"
+        placeholder="0"
+        class="px-2 placeholder:text-gray-400 border" />
+    </p>
+
+    @if(amountFormControl.invalid) {
+      @if(amountFormControl.hasError('zeroOrMin')) {
+        <p class="pt-1 text-sm text-red-800">Less than the minimal amount</p>
+      }
+
+      @if(amountFormControl.hasError('max')) {
+        <p class="pt-1 text-sm text-red-800">More than the available amount</p>
+      }
+    }
+
+    <button routerLink="/cart"
+      class="mt-8 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+      Go to cart
+    </button>
+</div>

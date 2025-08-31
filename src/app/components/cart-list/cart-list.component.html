@@ -1,0 +1,13 @@
+<ul class="-my-6 divide-y divide-gray-200">
+  <ng-content select="app-cart-list-item"></ng-content>
+</ul>
+<div class="mt-8">
+  <p class="text-lg font-medium text-gray-700">
+    <span class="pr-1">Total price:</span>
+    <span>{{totalPrice()}}</span>
+  </p>
+  <p class="text-lg font-medium text-gray-700">
+    <span class="pr-1">Total amount:</span>
+    <span>{{totalAmount()}}</span>
+  </p>
+</div>
